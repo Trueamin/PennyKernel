@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="matrix"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PennyKernel · Trueaminm</title><meta name="description" content="Offline, bilingual income, expense and budget tracker."><meta name="author" content="Trueaminm">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="https://github.com/Trueamin" target="_blank" rel="noopener"><svg viewBox="0 25 100 50" width="40" height="20" aria-hidden="true"><path fill="currentColor" d="M0 30L32 32 30 38 44 42 45 26 49 34H51L55 26 56 42 70 38 68 32 100 30 87 43 83 55 75 51 68 60 60 57 50 74 40 57 32 60 25 51 17 55 13 43Z"/></svg>Trueaminm</a>
+<nav><select id="theme" aria-label="Theme"><option value="matrix">Matrix</option><option value="amber">Amber</option><option value="cyan">Cyan</option><option value="dracula">Dracula</option></select><button id="lang"></button></nav></header>
+<main>
+<div class="bar"><i></i><i></i><i></i><code>~/pennykernel</code></div>
+<section class="top"><h1>PennyKernel<b class="cursor"></b></h1><label><span data-t="month"></span><input type="month" id="month"></label></section>
+<section id="stats"></section>
+<section class="grid">
+<form id="form" novalidate><h2 data-t="entry"></h2>
+<select id="type" data-al="type"><option value="out" data-t="out"></option><option value="in" data-t="in"></option></select>
+<input id="amount" inputmode="decimal" data-ph="amount" dir="ltr"><select id="cat" data-al="cat"></select><input type="date" id="date" data-al="date">
+<input id="note" maxlength="80" data-ph="note" dir="auto"><button class="main" data-t="save"></button><button type="button" id="cancel" data-t="cancel" hidden></button></form>
+<article><h2 data-t="budget"></h2><div class="row"><input id="budget" inputmode="decimal" data-ph="limit" dir="ltr"><input id="cur" maxlength="6" data-al="currency" dir="auto"></div><progress id="meter" max="100" value="0"></progress><p id="left"></p><h2 data-t="bycat"></h2><div id="cats"></div></article>
+<article><h2 data-t="trend"></h2><div id="trend" dir="ltr"></div></article>
+<article class="wide"><div class="row"><h2 data-t="list"></h2><input id="search" type="search" data-ph="search" dir="auto"></div><ul id="list"></ul>
+<div class="row"><button id="csv" data-t="csv"></button><button id="backup" data-t="backup"></button><label class="btn"><span data-t="restore"></span><input type="file" id="restore" accept=".json" hidden></label><button id="demo" data-t="demo"></button></div></article>
+</section>
+<footer><span data-t="keys"></span> <span data-t="local"></span></footer></main>
+<dialog id="ask"><p></p><form method="dialog" class="row"><button value="no" data-t="cancel"></button><button value="yes" class="main" data-t="yes"></button></form></dialog>
+<div id="toast" role="status"></div>
+<script src="core.js"></script><script src="app.js"></script></body></html>
